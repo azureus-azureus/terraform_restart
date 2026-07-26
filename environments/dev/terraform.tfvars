@@ -111,8 +111,8 @@ nsg_details = {
 
 
 nsg_association = {
-
-  subnet_id                 = 
-  network_security_group_id = 
-
+  assoc1 = {
+    subnet_key = "subnet1"
+    nsg_key    = "nsg1"
+  }
 }

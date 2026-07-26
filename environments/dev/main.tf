@@ -23,12 +23,12 @@ module "vnet" {
 
 module "subnet" {
   depends_on = [module.vnet]
-  source     = "../../modules/subnets"
+  source     = "../../modules/subnet"
   for_each   = var.subnet_details
 
   name                 = each.value.name
   resource_group_name  = each.value.resource_group_name
-  virutal_network_name = each.value.virutal_network_name
+  virtual_network_name = each.value.virtual_network_name
   address_prefixes     = each.value.address_prefixes
 }
 
@@ -43,10 +43,10 @@ module "nsg_group" {
 }
 
 module "nsg_association" {
-  source   = "../../modules/nsg_association"
+  source   = "../../modules/subnet_nsg_association"
   for_each = var.nsg_association
 
-  subnet_id                 = each.value.subnet_id
-  network_security_group_id = each.value.network_security_group_id
+  subnet_id                 = module.subnet[each.value.subnet_key].id
+  network_security_group_id = module.nsg_group[each.value.nsg_key].id
 
 }
