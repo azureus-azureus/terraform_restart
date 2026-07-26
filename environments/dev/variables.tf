@@ -3,6 +3,7 @@ variable "rg_details" {
     rgname   = string
     location = string
   }))
+  description = "A map of Resource Groups to create. Key is a unique identifier; value contains the RG name and Azure region."
 }
 
 variable "vnet_details" {
@@ -12,8 +13,8 @@ variable "vnet_details" {
     rgname        = string
     address_space = list(string)
   }))
+  description = "A map of Virtual Networks to create. Key is a unique identifier; value contains VNet name, location, RG name, and address space."
 }
-
 
 variable "subnet_details" {
   type = map(object({
@@ -22,6 +23,7 @@ variable "subnet_details" {
     virtual_network_name = string
     address_prefixes     = list(string)
   }))
+  description = "A map of Subnets to create. Key is a unique identifier; value contains subnet name, RG, VNet name, and address prefixes."
 }
 
 variable "nsg_details" {
@@ -42,12 +44,13 @@ variable "nsg_details" {
       destination_address_prefix = string
     }))
   }))
+  description = "A map of Network Security Groups to create, each with its own set of security rules."
 }
-
 
 variable "nsg_association" {
   type = map(object({
     subnet_key = string
     nsg_key    = string
   }))
+  description = "A map of Subnet-to-NSG associations. Each value references a key from subnet_details and nsg_details."
 }

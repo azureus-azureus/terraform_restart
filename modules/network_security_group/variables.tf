@@ -1,13 +1,16 @@
 variable "name" {
-  type = string
+  type        = string
+  description = "The name of the Network Security Group."
 }
 
 variable "location" {
-  type = string
+  type        = string
+  description = "The Azure region where the NSG will be created (e.g. 'centralindia')."
 }
 
 variable "resource_group_name" {
-  type = string
+  type        = string
+  description = "The name of the Resource Group in which the NSG will be created."
 }
 
 variable "security_rule" {
@@ -22,4 +25,5 @@ variable "security_rule" {
     source_address_prefix      = string
     destination_address_prefix = string
   }))
+  description = "A map of security rules to associate with the NSG. Each key is a unique rule identifier."
 }
