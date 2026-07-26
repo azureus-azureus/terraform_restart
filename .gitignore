@@ -1,0 +1,13 @@
+# Terraform
+.terraform/
+*.tfstate
+crash.log
+
+# Variable files
+*.tfstate.*
+
+# Optional
+
+.terraform.lock.hcl
+*.backup
+*.log
