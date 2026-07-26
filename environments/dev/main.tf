@@ -33,6 +33,7 @@ module "subnet" {
 }
 
 module "nsg_group" {
+  depends_on          = [module.rgs]
   source              = "../../modules/network_security_group"
   for_each            = var.nsg_details
   name                = each.value.name
